@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --panel: #111827;
+  --card: #182235;
+  --card-accent: #1B2942;
+  --elevated: #1E293B;
+  --border: #263348;
+  --border-hi: #3B4C68;
+  --border-accent: #3B557D;
+
+  --ink: #FFFFFF;
+  --body: #F8FAFC;
+  --muted: #CBD5E1;
+  --dim: #94A3B8;
+  --accent: #38BDF8;
+  --accent-soft: #7DD3FC;
+  --heading-blue: #93C5FD;
+
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,143 @@
+/* Right-Hand Inspector Drawer */
+.inspector {
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.inspector-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--heading-blue);
+  margin-bottom: 10px;
+}
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+.inspector h2 { font: 500 22px/1.25 var(--serif); color: var(--ink); margin-bottom: 14px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.card.leads-card { background: var(--card-accent); border-color: var(--border-accent); }
+.card h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--heading-blue); margin-bottom: 7px; }
+.card p { font-size: 13.5px; line-height: 1.6; color: var(--body); }
+.story-heading { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+
+/* Inline Clickable Glossary Links & Popup */
+.gloss-link {
+  background: rgba(56, 189, 248, 0.18);
+  border: none;
+  border-bottom: 1.5px dashed var(--accent);
+  color: var(--accent-soft);
+  font: inherit;
+  font-weight: 600;
+  padding: 0 3px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.gloss-link:hover { background: rgba(56, 189, 248, 0.35); color: var(--ink); }
+
+.gloss-popup {
+  background: #0F172A;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 13px;
+  margin-bottom: 14px;
+}
+
+.gloss-popup-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.gloss-popup-title { font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.gloss-close { background: none; border: none; color: var(--muted); font-size: 14px; cursor: pointer; }
+.gloss-popup p { font-size: 13px; line-height: 1.55; color: var(--ink); }
+.gloss-all-btn { margin-top: 8px; background: none; border: none; color: var(--accent-soft); font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+/* Historical Deep-Dive & Tags */
+.more-btn {
+  margin-top: 10px;
+  background: var(--elevated);
+  border: 1px solid var(--border-hi);
+  color: var(--accent-soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.more-btn:hover { border-color: var(--accent); color: var(--ink); }
+.deep-dive { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-hi); display: none; }
+.deep-dive.open { display: block; }
+.source-link { display: inline-block; margin-top: 8px; color: var(--accent-soft); font-size: 12px; font-weight: 600; text-decoration: none; }
+
+.exam-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.exam-tag { background: var(--elevated); color: var(--ink); border: 1px solid #475569; padding: 4px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+
+.sub-link-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 9px 11px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sub-link-btn:hover { border-color: #64748B; background: var(--elevated); }
+
+/* Modals (Glossary & Why This Exists) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.84);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border-hi);
+  border-radius: 12px;
+  max-width: 760px;
+  width: 100%;
+  padding: 24px;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.modal h2 { font: 500 22px/1.2 var(--serif); color: var(--ink); }
+.close-modal { background: var(--elevated); border: 1px solid var(--border-hi); color: var(--ink); width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-size: 16px; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.gloss-search { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-hi); background: var(--bg); color: var(--ink); font-size: 13.5px; margin-bottom: 14px; }
+.gloss-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
+.gloss-item.highlight { border-color: var(--accent); background: var(--card-accent); }
+.gloss-item strong { color: var(--accent-soft); font-size: 14px; display: block; margin-bottom: 4px; }
+.gloss-item span { color: var(--body); font-size: 13px; line-height: 1.55; display: block; }

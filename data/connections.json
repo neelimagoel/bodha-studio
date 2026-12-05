@@ -1,0 +1,7 @@
+[
+  { "from": "1.3", "to": "3.5", "label": "10-Frame → 100-Grid", "color": "#14B8A6" },
+  { "from": "1.3", "to": "4.1", "label": "Pairs of 10 → Equations", "color": "#F43F5E" },
+  { "from": "2.2", "to": "5.5", "label": "2D Area → Quadratic Area", "color": "#3B82F6" },
+  { "from": "3.4", "to": "6.6", "label": "Ratios → Trig Shadows", "color": "#F59E0B" },
+  { "from": "5.4", "to": "6.6", "label": "Slope → Tangent Ratio", "color": "#10B981" }
+]

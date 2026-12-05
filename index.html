@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bodha — Math Intuition & Rebellion Map</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Bodha</h1>
+      <span>Math Intuition & Rebellion Map</span>
+    </div>
+
+    <nav class="tabs" aria-label="Learning Depth">
+      <button class="tab-btn active" data-level="1">Basic Foundations</button>
+      <button class="tab-btn" data-level="2">NCERT Class 10</button>
+      <button class="tab-btn" data-level="3">SAT / ACT</button>
+      <button class="tab-btn" data-level="4">NCERT Class 12</button>
+      <button class="tab-btn" data-level="5">JEE Main & Adv</button>
+    </nav>
+
+    <div class="controls">
+      <select id="archetypeFilter" aria-label="Filter by Rebel Archetype">
+        <option value="all">Rebel Type: All</option>
+        <option value="lazy">⚡ The "Lazy" Rebel</option>
+        <option value="rulebreaker">🔥 The Rule-Breaker</option>
+        <option value="street">🛠️ The Street Rebel</option>
+        <option value="reality">🌌 The Reality Hacker</option>
+      </select>
+      <button class="ctrl-btn" id="btnConnections">Show Connections</button>
+      <button class="ctrl-btn" id="btnGlossary">📖 Glossary</button>
+      <button class="ctrl-btn" id="btnWhy">Why This Exists</button>
+      <button class="ctrl-btn" id="btnReset">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="canvas-wrap">
+      <svg id="map" viewBox="0 0 1320 820" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"></path>
+          </marker>
+        </defs>
+        <g id="viewportGroup"></g>
+      </svg>
+      <div class="canvas-hint">Scroll to zoom • Drag to pan • Click underlined words in the right panel for plain-English meanings</div>
+    </div>
+
+    <aside class="inspector">
+      <div class="inspector-scroll" id="drawer"></div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

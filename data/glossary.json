@@ -1,0 +1,72 @@
+{
+  "glossary": {
+    "Subitizing": "Instantly recognizing how many items are in a small group (like 3 or 4 dots on a die) without counting them one by one.",
+    "Fulcrum": "The central pivot point that a balance beam or seesaw rests on. When both sides weigh the same, the beam stays level.",
+    "Shunya": "A Sanskrit word meaning 'empty sky' or 'void.' Ancient Indian astronomers used it to name Zero—turning an empty placeholder into a real number.",
+    "Jyotisha": "Ancient Indian astronomy and timekeeping—tracking the movement of planets, stars, and eclipses, which drove the invention of compact base-10 arithmetic.",
+    "Bakhshali Manuscript": "An ancient Indian birch-bark text containing one of the earliest recorded uses of a dot as a zero placeholder.",
+    "Aryabhata": "A 5th-century Indian astronomer-mathematician (499 CE) who used place-value math and bowstring ratios (jya) to calculate planetary orbits.",
+    "Brahmagupta": "A 7th-century Indian astronomer at Ujjain (628 CE) who wrote the first complete arithmetic rules for zero and negative numbers ('debts').",
+    "Irrational": "A number (like √2 or π) whose exact length exists in geometry, yet it can never be written as a neat fraction of two whole numbers.",
+    "Argand Plane": "A 2D flat grid where regular numbers sit left-to-right and 'imaginary' numbers (multiples of i) point up-and-down at a 90° turn.",
+    "Distributive": "A visual slicing trick: multiplying a big rectangle like 7 × 14 gives the exact same area as slicing it into (7 × 10) + (7 × 4).",
+    "Prime numbers": "Unbreakable whole numbers (like 2, 3, 5, 7, 13) that can only form a single straight line of tiles—never a multi-row rectangle.",
+    "Combinatorics": "The art of counting how many ways objects can be arranged or combined without listing every single one by hand.",
+    "Unit fractions": "Fractions with 1 on top (like 1/2, 1/3, 1/5)—representing a single fair slice of a whole.",
+    "Equivalent fractions": "Different ways of slicing the exact same amount (like 1/2, 2/4, and 4/8). The slices get smaller, so you take more of them.",
+    "Bayes' theorem": "A way to update how likely something is when you receive a new clue—easily visualized by slicing a square of possibilities.",
+    "Al-Khwarizmi": "A 9th-century scholar in Baghdad whose book on balancing equations ('al-jabr') gave us the word Algebra and helped spread Indian numerals.",
+    "Inequalities": "Comparisons (< or >) showing when one side of a balance scale is heavier or lighter than the other, rather than equal (=).",
+    "Linear Programming": "Finding the smartest, least-wasteful choice (like shortest fuel route) inside a shape bounded by straight-line limits.",
+    "Parabola": "The smooth, symmetrical U-shaped curve traced by a thrown ball in the air—or by the graph of a squared equation like y = x².",
+    "Derivative": "Zooming in so close on a curve that it looks like a straight line, letting you measure its exact steepness at a single instant.",
+    "Integral": "Finding the exact area under a curved shape by filling it with thinner and thinner rectangular slices.",
+    "Isoperimetric": "Comparing shapes that share the exact same outer boundary length (perimeter) to see which one holds the most space inside.",
+    "Shulba Sutras": "Ancient Indian geometric manuals (c. 800 BCE) describing how to construct precise altars using knotted measuring ropes.",
+    "Jya": "The Sanskrit word for 'bowstring,' used by Aryabhata to measure half-chords in a circle—later mistranslated into Latin as 'sine.'",
+    "Conic Sections": "The four classic curves (Circle, Ellipse, Parabola, Hyperbola) created by slicing a 3D cone at different angles."
+  },
+  "archetypes": {
+    "lazy": { "label": "⚡ The \"Lazy\" Rebel", "sub": "Shortcut Inventor", "color": "#38BDF8" },
+    "rulebreaker": { "label": "🔥 The Rule-Breaker", "sub": "Defying 'Impossible'", "color": "#FB7185" },
+    "street": { "label": "🛠️ The Street Rebel", "sub": "Outside Ivory Towers", "color": "#FBBF24" },
+    "reality": { "label": "🌌 The Reality Hacker", "sub": "Questioning 'Obvious' Truths", "color": "#A78BFA" }
+  },
+  "tabs": {
+    "Basic Foundations": {
+      "badge": "TIER 1 • ZERO-SHAME BEDROCK",
+      "title": "Basic Foundations (The 28 Core Rungs)",
+      "about": "Every mathematical superpower—from algebra to calculus—rests on these 28 intuitive rungs. Age-agnostic and non-linear, this layer strips away school grade labels so any learner can build rock-solid number sense, spatial intuition, and visual balance at their own pace.",
+      "focus": "Mastering pairs that make 10, slicing numbers flexibly, feeling equations as physical balance scales, and seeing multiplication as 2D area.",
+      "leads": "Click any glowing node on the map to read its human rebellion story, or switch tabs above to see how these rungs grow into advanced exams."
+    },
+    "NCERT Class 10": {
+      "badge": "BOARD FOUNDATIONS • CLASS 10",
+      "title": "NCERT Class 10 Mathematics",
+      "about": "Shows how foundational number sense and 2D area intuition directly unlock every chapter of the Class 10 NCERT syllabus—turning abstract board-exam formulas into visual, common-sense patterns.",
+      "focus": "Real & Irrational numbers (Ch 1), Polynomials & Quadratics (Ch 2 & 4), Linear Equation Pairs (Ch 3), Similar Triangles & Trigonometry (Ch 6–9), and Statistics/Probability (Ch 13–14).",
+      "leads": "Notice how every Class 10 chapter grows directly out of a Basic Foundation rung on the same branch."
+    },
+    "SAT / ACT": {
+      "badge": "UNIVERSITY READINESS • SAT & ACT",
+      "title": "SAT & ACT Quantitative Reasoning",
+      "about": "Both the SAT and ACT reward conceptual flexibility and pattern recognition over slow mechanical calculation. This view highlights the 30 nodes that power all four exam sections.",
+      "focus": "Heart of Algebra (balance & linear systems), Problem Solving & Data Analysis (ratios, 100-grids, rates), Passport to Advanced Math (parabolas & functions), and Geometry/Trig.",
+      "leads": "Toggle 'Show Connections' to see how early ideas like Making 10 and 2D Area bridge straight into SAT problem-solving."
+    },
+    "NCERT Class 12": {
+      "badge": "HIGHER SECONDARY • CLASS 12",
+      "title": "NCERT Class 12 Mathematics",
+      "about": "Reveals the visual intuition behind senior-secondary abstraction—showing that Calculus, Matrices, 3D Vectors, and Conditional Probability are natural extensions of early spatial and balance thinking.",
+      "focus": "Relations & Functions (Ch 1–2), Matrices & Determinants (Ch 3–4), Continuity, Derivatives & Integrals (Ch 5–9), 3D Vectors (Ch 10–11), Linear Programming (Ch 12), and Bayes Trees (Ch 13).",
+      "leads": "Click any outer summit node to see how human rebels invented calculus and non-flat geometry."
+    },
+    "JEE Main & Adv": {
+      "badge": "APEX HORIZON • JEE MAIN & ADVANCED",
+      "title": "JEE Main & Advanced Architecture",
+      "about": "JEE problems rarely test isolated formulas—they test multi-concept synthesis under unfamiliar twists. This complete map connects elementary number intuition all the way to calculus, conics, complex rotation, and combinatorics.",
+      "focus": "Infinitesimal zooming & area slicing (Calculus), 3D cone slicing (Conic Sections), 90° Argand rotations (Complex Numbers), and visual counting trees (P&C / Binomials).",
+      "leads": "Turn on 'Show Connections' to inspect the cross-pillar bridges that JEE questions combine."
+    }
+  }
+}
