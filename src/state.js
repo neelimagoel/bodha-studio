@@ -1,4 +1,6 @@
 export const state = {
+  viewMode: "curriculum", // "curriculum" | "ux"
+  selectedTenetId: "T01",
   level: 1,
   tabName: "Basic Foundations",
   archetype: "all",

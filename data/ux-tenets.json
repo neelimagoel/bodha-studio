@@ -1,0 +1,156 @@
+{
+  "coreAxiom": {
+    "id": "CORE",
+    "title": "Bodha UI/UX & Pedagogy",
+    "subtitle": "Math as Human Rebellion & Physical Truth",
+    "summary": "Traditional math apps bolt timers, red X's, and reading barriers onto worksheets. Bodha eliminates emotional, linguistic, and cognitive friction through tactile physics, zero-judgment feedback, and age-neutral exploration."
+  },
+  "tenets": [
+    {
+      "id": "T01",
+      "shortTitle": "Zero-Shame Horizons",
+      "title": "Tenet 1: Age-Neutral Horizons & Soft Scaffolding",
+      "tagline": "Dignity & Agency over Grade Gates",
+      "color": "#38bdf8",
+      "mechanism": "Replaces 'Grade 1' or 'remedial' labels with 5 unlockable horizons (Foundations to JEE). When a learner hits a snag, an in-place Helper Lens slides beside the workspace instead of locking or demoting them.",
+      "designRules": [
+        "Never display age or grade-level tags on any rung",
+        "Track progress strictly as unlocked intuition percentages",
+        "Surface prerequisite primitives as optional side-by-side Helper Lenses"
+      ],
+      "references": [
+        {
+          "author": "Carol Dweck",
+          "concept": "Growth Mindset & Anti-Stigma Framing",
+          "insight": "Removing fixed-ability and remedial labels prevents stereotype threat and performance freeze.",
+          "domain": "en.wikipedia.org",
+          "path": "wiki/Mindset#Fixed_and_growth_mindsets"
+        },
+        {
+          "author": "Lev Vygotsky",
+          "concept": "Zone of Proximal Development (ZPD)",
+          "insight": "Just-in-time scaffolding inside the active problem preserves learner autonomy.",
+          "domain": "en.wikipedia.org",
+          "path": "wiki/Zone_of_proximal_development"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "shortTitle": "6 Physics Engines",
+      "title": "Tenet 2: Six Reusable Tactile Physics Engines",
+      "tagline": "Cognitive Economy & Structural Transfer",
+      "color": "#34d399",
+      "mechanism": "All 42 curriculum rungs run on 6 deterministic engines (unit-slicer, fulcrum-scale, area-grid, vector-line, pattern-machine, geo-fold) configured via typed data—never 42 bespoke widgets.",
+      "designRules": [
+        "Master 6 tactile metaphors once across the entire K–12 + JEE journey",
+        "Keep spatial invariants identical from arithmetic to calculus (e.g., 2D Area Grid)",
+        "Separate engine interaction physics from declarative rung data"
+      ],
+      "references": [
+        {
+          "author": "John Sweller",
+          "concept": "Cognitive Load Theory",
+          "insight": "Consistent controls eliminate extraneous cognitive load, freeing working memory for mathematical structure.",
+          "domain": "en.wikipedia.org",
+          "path": "wiki/Cognitive_load"
+        },
+       {
+          "author": "Zoltan Dienes (FLM Paper)",
+          "concept": "Multiple Embodiment & Variability Principles",
+          "insight": "Experiencing the same physical invariant across increasingly abstract topics creates deep conceptual transfer.",
+          "domain": "flm-journal.org",
+          "path": "Articles/1D0AAA216C196F0F99E5287578BB0B.pdf"
+        }
+
+      ]
+    },
+    {
+      "id": "T03",
+      "shortTitle": "Physics-First Loop",
+      "title": "Tenet 3: Physics-First, Story-Second Play Loop",
+      "tagline": "Felt Experience Before Symbols",
+      "color": "#fbbf24",
+      "mechanism": "Every rung follows a strict 5-stage state machine: SANDBOX_PLAY → INVARIANT_DISCOVERED → SYMBOLIC_BRIDGE → REBELLION_REVEAL → FREE_CHALLENGE, with zero timers, zero lives, and zero upfront instructions.",
+      "designRules": [
+        "Open every rung directly on a quiet, touchable canvas with zero reading required",
+        "Reveal live equations only after hands satisfy the physical invariant",
+        "Unlock Rebel Archetypes and historical origin stories as a reward for curiosity"
+      ],
+      "references": [
+        {
+          "author": "Jerome Bruner",
+          "concept": "Enactive → Iconic → Symbolic (EIS)",
+          "insight": "Learners must act on physical objects and see spatial patterns before decoding abstract notation.",
+          "domain": "sproutsschools.com",
+          "path": "bruners-spiral-curriculum/"
+        },
+        {
+          "author": "Fyfe, McNeil & Goldstone",
+          "concept": "Concreteness Fading (ERIC)",
+          "insight": "Anchoring symbols to physical manipulation prevents blind formula memorization.",
+          "domain": "eric.ed.gov",
+          "path": "?id=EJ1036777"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "shortTitle": "Honest Physics",
+      "title": "Tenet 4: Honest Physical Consequences Engine",
+      "tagline": "The Physics Is the Feedback",
+      "color": "#f472b6",
+      "mechanism": "Replaces binary grading (isCorrect === true/false), buzzers, and patronizing chatbots with exact bigint Rational physics. Removing 2 from only one side of x + 2 = 7 simply tilts the beam left (-2) and updates the live equation to x ≠ 7.",
+      "designRules": [
+        "Ban judgmental words ('wrong', 'incorrect', 'failed', 'try again') from all UI feedback",
+        "Use exact bigint Rational arithmetic to eliminate floating-point drift",
+        "Use silent misconception tags (e.g., ONE_SIDED_OP) only to surface neutral observations"
+      ],
+      "references": [
+        {
+          "author": "Seymour Papert",
+          "concept": "Constructionism & Microworlds",
+          "insight": "Learners build durable intuition by debugging physical systems governed by honest, predictable laws.",
+          "domain": "en.wikipedia.org",
+          "path": "wiki/Constructionism_(learning_theory)"
+        },
+        {
+          "author": "Manu Kapur",
+          "concept": "Productive Failure (2008)",
+          "insight": "Exploring disequilibrium without punitive judgment yields deeper conceptual retention than direct instruction.",
+          "domain": "https://tandfonline.com",
+          "path": "doi/abs/10.1080/07370000802212669"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "shortTitle": "Micro-Vocabulary",
+      "title": "Tenet 5: Concept-First Micro-Vocabulary",
+      "tagline": "Text-Free Math for Non-Native Speakers",
+      "color": "#a78bfa",
+      "mechanism": "Separates mathematical intuition from English reading fluency. Learners discover the physical pattern first, then unlock 1-to-3 word visual tags (e.g., 'Denominator = Equal slices') that highlight the exact shape on screen when tapped.",
+      "designRules": [
+        "Zero English sentences required to play or discover invariants",
+        "Introduce English math terms strictly after concept discovery as clickable chips",
+        "Anchor every term visually to the geometry rather than dictionary paragraphs"
+      ],
+      "references": [
+        {
+          "author": "Allan Paivio",
+          "concept": "Dual-Coding Theory",
+          "insight": "Pairing a concise label directly with a live visual object doubles memory encoding.",
+          "domain": "en.wikipedia.org",
+          "path": "wiki/Dual-coding_theory"
+        },
+        {
+          "author": "Stephen Krashen",
+          "concept": "Comprehensible Input (i + 1)",
+          "insight": "Introducing technical vocabulary only after the learner grasps the underlying physical meaning ensures effortless acquisition.",
+          "domain": "en.wikipedia.org",
+          "path": "wiki/Input_hypothesis"
+        }
+      ]
+    }
+  ]
+}

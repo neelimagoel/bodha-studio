@@ -1,13 +1,16 @@
 import { state } from "./state.js";
 import { renderMap, updateTransform } from "./mapRenderer.js";
 import { renderInspector } from "./inspectorRenderer.js";
+import { renderUxMap, renderUxInspector } from "./uxMapRenderer.js";
 
 async function init() {
-  const [meta, leftPillars, rightPillars, connections] = await Promise.all([
+  const [meta, leftPillars, rightPillars, connections, enginesData, uxData] = await Promise.all([
     fetch("./data/glossary.json").then(r => r.json()),
     fetch("./data/pillars-left.json").then(r => r.json()),
     fetch("./data/pillars-right.json").then(r => r.json()),
-    fetch("./data/connections.json").then(r => r.json())
+    fetch("./data/connections.json").then(r => r.json()),
+    fetch("./data/engines.json").then(r => r.json()).catch(() => null),
+    fetch("./data/ux-tenets.json").then(r => r.json()).catch(() => null)
   ]);
 
   const pillars = [...leftPillars, ...rightPillars];
@@ -16,6 +19,7 @@ async function init() {
   const drawer = document.getElementById("drawer");
   const backdrop = document.getElementById("modalBackdrop");
   const modalBox = document.getElementById("modalContent");
+  const btnUxMap = document.getElementById("btnUxMap");
 
   const callbacks = {
     onSelectNode(subId, pillarId) {
@@ -32,8 +36,16 @@ async function init() {
   };
 
   function refresh() {
-    renderMap(vp, pillars, connections, callbacks.onSelectNode);
-    renderInspector(drawer, pillars, meta, callbacks);
+    if (state.viewMode === "ux" && uxData) {
+      renderUxMap(vp, uxData, (tenetId) => {
+        state.selectedTenetId = tenetId;
+        refresh();
+      });
+      renderUxInspector(drawer, uxData);
+    } else {
+      renderMap(vp, pillars, connections, callbacks.onSelectNode);
+      renderInspector(drawer, pillars, meta, callbacks);
+    }
   }
 
   function renderGlossaryModal(highlightTerm = "") {
@@ -67,13 +79,43 @@ async function init() {
       </div>
       <p style="font-size:14px;line-height:1.65;color:#F8FAFC;">
         Students who struggle with or hate math aren't failing—they are exposing blind spots in traditional teaching.
-        <strong>Bodha</strong> replaces speed anxiety, grade shame, and condescending AI lecturing with tactile visual physics and the true human stories of rule-breakers who invented mathematics.
+        <strong>Bodha</strong> replaces speed anxiety, grade shame, and English reading barriers with tactile visual physics and the true human stories of rule-breakers who invented mathematics.
       </p>
       <div class="modal-grid">
         <div class="card"><h4>1. Zero Age or Grade Shame</h4><p>No "Grade 1" or "remedial" tags. A 17-year-old and an 8-year-old use the exact same respectful studio—scaling from <em>Making 10</em> all the way to <em>NCERT, SAT/ACT, and JEE</em>.</p></div>
-        <div class="card"><h4>2. Tactile Physics Over Judgment</h4><p>Numbers behave like real objects (balance scales, spatial grids, elastic bars) that respond honestly to every move—eliminating red X's and patronizing chat bots.</p></div>
-        <div class="card"><h4>3. Every Concept Has a Rebellion Story</h4><p>From ancient Indian astronomers turning empty sky (<em>shunya</em>) into Zero to gamblers inventing probability, learners see <em>why</em> humans broke old rules to create math.</p></div>
-        <div class="card"><h4>4. The 4 Rebel Archetypes</h4><p><strong>⚡ Lazy Rebels</strong> (shortcuts) • <strong>🔥 Rule-Breakers</strong> (defying "impossible") • <strong>🛠️ Street Rebels</strong> (markets & builders) • <strong>🌌 Reality Hackers</strong> (questioning old truths).</p></div>
+        <div class="card"><h4>2. Physics First, Text-Free Play</h4><p>In our deployed engines, numbers behave like real objects (scales, grids, elastic bars) with <strong>zero upfront instructions</strong>—eliminating red X's, lecturing bots, and reading anxiety.</p></div>
+        <div class="card"><h4>3. Concept-First English Vocabulary</h4><p>Built for non-native English learners: students <em>feel</em> the math first, then unlock 1-to-3 word visual labels anchored directly to the shapes—turning English math terms into effortless name tags.</p></div>
+        <div class="card"><h4>4. Rebellion Stories as Rewards</h4><p>After discovering a rule, learners unlock its human origin (<em>Shunya</em>, <em>Al-Khwarizmi</em>) and Rebel Archetype (<strong>⚡ Lazy</strong>, <strong>🔥 Rule-Breaker</strong>, <strong>🛠️ Street</strong>, <strong>🌌 Reality Hacker</strong>).</p></div>
+      </div>
+    `;
+    backdrop.classList.add("open");
+    document.getElementById("closeModalBtn").onclick = () => backdrop.classList.remove("open");
+  }
+
+  function renderEnginesModal() {
+    if (!enginesData) {
+      alert("Could not load data/engines.json. Please verify the file exists.");
+      return;
+    }
+    modalBox.innerHTML = `
+      <div class="modal-head">
+        <div><div class="eyebrow">Architecture & Physics Primitives</div><h2>🧩 ${enginesData.title}</h2></div>
+        <button class="close-modal" id="closeModalBtn">✕</button>
+      </div>
+      <p style="font-size:14px;line-height:1.65;color:#F8FAFC;">
+        ${enginesData.subtitle}
+      </p>
+      <div class="modal-grid">
+        ${enginesData.engines.map((eng, i) => `
+          <div class="card" style="border-left: 4px solid ${eng.accent};">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <h4 style="margin:0;">${i + 1}. ${eng.name}</h4>
+              <code style="font-size:11px;opacity:0.8;">${eng.id}</code>
+            </div>
+            <p style="margin:0 0 6px;">${eng.metaphor}</p>
+            <p style="margin:0;font-size:12px;opacity:0.8;"><strong>Rungs:</strong> ${eng.examples.join(" • ")}</p>
+          </div>
+        `).join("")}
       </div>
     `;
     backdrop.classList.add("open");
@@ -85,6 +127,11 @@ async function init() {
     btn.onclick = () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      state.viewMode = "curriculum";
+      if (btnUxMap) {
+        btnUxMap.classList.remove("active");
+        btnUxMap.textContent = "🎨 UX Logic Map";
+      }
       state.level = Number(btn.dataset.level);
       state.tabName = btn.textContent.trim();
       state.selectedId = null;
@@ -96,6 +143,19 @@ async function init() {
 
   document.getElementById("archetypeFilter").onchange = e => { state.archetype = e.target.value; refresh(); };
   document.getElementById("btnConnections").onclick = e => { state.showConnections = !state.showConnections; e.target.classList.toggle("active", state.showConnections); refresh(); };
+  document.getElementById("btnEngines").onclick = () => renderEnginesModal();
+  if (btnUxMap) {
+    btnUxMap.onclick = () => {
+      state.viewMode = state.viewMode === "ux" ? "curriculum" : "ux";
+      btnUxMap.classList.toggle("active", state.viewMode === "ux");
+      btnUxMap.textContent = state.viewMode === "ux" ? "🗺️ Math Map" : "🎨 UX Logic Map";
+      state.tx = 0;
+      state.ty = 0;
+      state.scale = 1;
+      updateTransform(vp);
+      refresh();
+    };
+  }
   document.getElementById("btnGlossary").onclick = () => callbacks.onOpenGlossary();
   document.getElementById("btnWhy").onclick = () => renderWhyModal();
   document.getElementById("btnReset").onclick = () => { state.tx = 0; state.ty = 0; state.scale = 1; updateTransform(vp); };
