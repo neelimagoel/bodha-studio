@@ -175,4 +175,60 @@ export function renderInspector(drawer, pillars, meta, callbacks) {
   if (closeBtn) closeBtn.onclick = () => { state.activeGlossTerm = null; renderInspector(drawer, pillars, meta, callbacks); };
   const openFull = document.getElementById("openFullGlossFromPopup");
   if (openFull) openFull.onclick = () => callbacks.onOpenGlossary(state.activeGlossTerm);
+    // Visual Scratchpad (Warm-Up Helper Link) & Return Button
+  const conns = callbacks.connections || [];
+  if (state.selectedId && conns.length) {
+    const helper = conns.find(c => c.type === "scratchpad" && c.to === state.selectedId);
+    if (helper) {
+      let srcPillar, srcSub;
+      for (const p of pillars) {
+        const match = p.subs.find(x => x.id === helper.from);
+        if (match) { srcPillar = p; srcSub = match; break; }
+      }
+      if (srcSub) {
+        const box = document.createElement("div");
+        box.className = "card";
+        box.style.borderColor = "#38BDF8";
+        box.style.background = "rgba(56, 189, 248, 0.08)";
+
+        const h4 = document.createElement("h4");
+        h4.style.color = "#38BDF8";
+        h4.textContent = "🛟 Visual Scratchpad (Warm-Up)";
+
+        const pDesc = document.createElement("p");
+        pDesc.style.marginBottom = "8px";
+        pDesc.textContent = `Stuck here? Try this simpler visual warm-up first: ${helper.label}.`;
+
+        const jumpBtn = document.createElement("button");
+        jumpBtn.type = "button";
+        jumpBtn.className = "sub-link-btn";
+        jumpBtn.textContent = `Open Scratchpad: ${srcSub.name} →`;
+        jumpBtn.onclick = () => {
+          state.returnToSub = { id: state.selectedId, pillarId: state.focusedPillar };
+          callbacks.onSelectNode(srcSub.id, srcPillar.id);
+        };
+
+        box.appendChild(h4);
+        box.appendChild(pDesc);
+        box.appendChild(jumpBtn);
+        drawer.insertBefore(box, drawer.lastElementChild);
+      }
+    }
+
+    if (state.returnToSub && state.returnToSub.id !== state.selectedId) {
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "more-btn";
+      backBtn.style.width = "100%";
+      backBtn.style.marginBottom = "12px";
+      backBtn.textContent = `← Back to Previous Concept (${state.returnToSub.id})`;
+      backBtn.onclick = () => {
+        const target = state.returnToSub;
+        state.returnToSub = null;
+        callbacks.onSelectNode(target.id, target.pillarId);
+      };
+      drawer.prepend(backBtn);
+    }
+  }
+
 }

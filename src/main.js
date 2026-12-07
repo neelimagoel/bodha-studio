@@ -19,9 +19,15 @@ async function init() {
   const drawer = document.getElementById("drawer");
   const backdrop = document.getElementById("modalBackdrop");
   const modalBox = document.getElementById("modalContent");
-  const btnUxMap = document.getElementById("btnUxMap");
+
+  // Two-Zone Navigation Elements
+  const modeCurriculumBtn = document.getElementById("modeCurriculum");
+  const modeUxBtn = document.getElementById("modeUx");
+  const curriculumTabs = document.getElementById("curriculumTabs");
+  const curriculumFilters = document.getElementById("curriculumFilters");
 
   const callbacks = {
+    connections,
     onSelectNode(subId, pillarId) {
       state.selectedId = subId;
       state.focusedPillar = pillarId;
@@ -35,8 +41,30 @@ async function init() {
     }
   };
 
+  function setViewMode(mode) {
+    state.viewMode = mode;
+    const isUx = mode === "ux";
+
+    modeCurriculumBtn?.classList.toggle("active", !isUx);
+    modeUxBtn?.classList.toggle("active", isUx);
+
+    // Hide curriculum-only horizon tabs & filters when viewing the UX Logic Map
+    if (curriculumTabs) curriculumTabs.style.display = isUx ? "none" : "flex";
+    if (curriculumFilters) curriculumFilters.style.display = isUx ? "none" : "flex";
+
+    state.tx = 0;
+    state.ty = 0;
+    state.scale = 1;
+    updateTransform(vp);
+    refresh();
+  }
+
   function refresh() {
-    if (state.viewMode === "ux" && uxData) {
+    if (state.viewMode === "ux") {
+      if (!uxData) {
+        drawer.innerHTML = `<div style="padding:18px;"><h3>Could not load ux-tenets.json</h3><p>Check that data/ux-tenets.json is saved and valid JSON.</p></div>`;
+        return;
+      }
       renderUxMap(vp, uxData, (tenetId) => {
         state.selectedTenetId = tenetId;
         refresh();
@@ -122,16 +150,15 @@ async function init() {
     document.getElementById("closeModalBtn").onclick = () => backdrop.classList.remove("open");
   }
 
-  // Wire Topbar Controls
+  // Wire Mode Switcher
+  modeCurriculumBtn?.addEventListener("click", () => setViewMode("curriculum"));
+  modeUxBtn?.addEventListener("click", () => setViewMode("ux"));
+
+  // Wire Floating Canvas Controls
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      state.viewMode = "curriculum";
-      if (btnUxMap) {
-        btnUxMap.classList.remove("active");
-        btnUxMap.textContent = "🎨 UX Logic Map";
-      }
       state.level = Number(btn.dataset.level);
       state.tabName = btn.textContent.trim();
       state.selectedId = null;
@@ -143,22 +170,12 @@ async function init() {
 
   document.getElementById("archetypeFilter").onchange = e => { state.archetype = e.target.value; refresh(); };
   document.getElementById("btnConnections").onclick = e => { state.showConnections = !state.showConnections; e.target.classList.toggle("active", state.showConnections); refresh(); };
+  document.getElementById("btnReset").onclick = () => { state.tx = 0; state.ty = 0; state.scale = 1; updateTransform(vp); };
+
+  // Wire Global Reference Modals
   document.getElementById("btnEngines").onclick = () => renderEnginesModal();
-  if (btnUxMap) {
-    btnUxMap.onclick = () => {
-      state.viewMode = state.viewMode === "ux" ? "curriculum" : "ux";
-      btnUxMap.classList.toggle("active", state.viewMode === "ux");
-      btnUxMap.textContent = state.viewMode === "ux" ? "🗺️ Math Map" : "🎨 UX Logic Map";
-      state.tx = 0;
-      state.ty = 0;
-      state.scale = 1;
-      updateTransform(vp);
-      refresh();
-    };
-  }
   document.getElementById("btnGlossary").onclick = () => callbacks.onOpenGlossary();
   document.getElementById("btnWhy").onclick = () => renderWhyModal();
-  document.getElementById("btnReset").onclick = () => { state.tx = 0; state.ty = 0; state.scale = 1; updateTransform(vp); };
   backdrop.onclick = e => { if (e.target === backdrop) backdrop.classList.remove("open"); };
 
   // Pan & Zoom

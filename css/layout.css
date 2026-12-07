@@ -1,139 +1,324 @@
-/* Compact Top Navigation Bar */
+/* 1. Single Slim 52px Studio Topbar */
 .topbar {
-  height: 56px;
-  padding: 0 18px;
+  height: 52px;
   background: var(--panel);
   border-bottom: 1px solid var(--border);
+  padding: 0 16px;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
+  z-index: 30;
 }
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 9px;
-  white-space: nowrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .brand h1 {
-  font: 600 18px/1 var(--serif);
+  font: 600 19px/1 var(--serif);
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 .brand span {
-  font-size: 11px;
-  color: var(--muted);
+  display: none;
 }
 
-.tabs {
-  display: flex;
-  gap: 3px;
+/* Segmented Map Mode Switcher */
+.mode-switcher {
+  display: inline-flex;
   background: var(--bg);
-  padding: 4px;
+  border: 1px solid var(--border-hi);
   border-radius: 8px;
-  border: 1px solid var(--border);
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
 }
 
-.tab-btn {
+.mode-btn {
   background: transparent;
   border: none;
-  color: var(--muted);
-  padding: 6px 10px;
-  border-radius: 6px;
-  font-size: 11.5px;
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 12px;
   font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
+  transition: all 0.15s ease;
 }
 
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { background: var(--elevated); color: var(--ink); }
+.mode-btn:hover {
+  color: var(--ink);
+}
 
+.mode-btn.active {
+  background: var(--accent);
+  color: #0B1120;
+}
+
+/* Top-Right Reference Buttons */
 .controls {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-select, .ctrl-btn {
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 6px;
+.ctrl-btn,
+select {
+  background: rgba(30, 41, 59, 0.75);
   border: 1px solid var(--border-hi);
-  background: var(--elevated);
-  color: var(--ink);
+  color: var(--body);
+  font-family: var(--sans);
   font-size: 11.5px;
   font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
+  transition: all 0.15s ease;
 }
 
-.ctrl-btn:hover, select:hover { border-color: var(--accent-soft); }
-.ctrl-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.ctrl-btn:hover,
+select:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--elevated);
+}
 
-/* Main Split Workspace */
+.ctrl-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent);
+  color: var(--accent-soft);
+}
+
+/* 2. Main Two-Column Studio Workspace */
 .workspace {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: 1fr 380px;
   min-height: 0;
   overflow: hidden;
 }
 
 .canvas-wrap {
   position: relative;
-  width: 100%;
-  height: 100%;
+  background: radial-gradient(circle at 50% 45%, #131c31 0%, var(--bg) 78%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 48%, #111C33 0%, var(--bg) 75%);
 }
 
-#map {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: none;
-}
-
-#map.panning { cursor: grabbing; }
-
-.canvas-hint {
+/* Floating Top-Left Horizon Tabs & Bottom-Right Filter HUD */
+.canvas-toolbar {
   position: absolute;
-  bottom: 12px;
-  left: 16px;
-  font-size: 11px;
-  color: var(--dim);
+  inset: 12px 14px 12px 14px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   pointer-events: none;
 }
 
-/* SVG Map Nodes & Lines */
-.tier-label { fill: var(--dim); font-size: 10px; font-weight: 700; letter-spacing: 0.14em; }
-.hierarchy-arrow { fill: none; stroke: #475569; stroke-width: 1.8; }
-.spoke { fill: none; stroke-width: 1.6; opacity: 0.55; }
-.topic-group { cursor: pointer; transition: opacity 0.2s ease; }
-.topic-group.dimmed { opacity: 0.2; }
-.topic-pill { fill: #162033; stroke-width: 1.5; }
-.topic-group:hover .topic-pill { fill: var(--elevated); stroke-width: 2.2; }
-.topic-group.selected .topic-pill { fill: var(--elevated); stroke-width: 2.6; }
-.topic-text { fill: var(--body); font-size: 11.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.topic-group.selected .topic-text { fill: var(--ink); font-weight: 700; }
+.tabs {
+  align-self: flex-start;
+  pointer-events: auto;
+  display: inline-flex;
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hi);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
 
-.parent-group { cursor: pointer; }
-.parent-rect { stroke: var(--bg); stroke-width: 2.5; }
-.parent-ring { fill: none; stroke-width: 2.2; opacity: 0; }
-.parent-group.focused .parent-ring { opacity: 0.95; }
-.parent-kicker { fill: rgba(255,255,255,0.92); font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-anchor: middle; }
-.parent-title { fill: var(--ink); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--dim);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
 
-.bridge-path { fill: none; stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.9; }
-.bridge-pill rect { fill: #0F172A; stroke-width: 1.3; }
-.bridge-pill text { fill: var(--ink); font-size: 9.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.tab-btn:hover {
+  color: var(--ink);
+}
 
-@media (max-width: 1020px) {
-  .workspace { grid-template-columns: 1fr; }
-  .brand span { display: none; }
+.tab-btn.active {
+  background: var(--elevated);
+  color: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--border-accent);
+}
+
+.canvas-filters {
+  align-self: flex-end;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(17, 24, 39, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hi);
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+
+.filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 3. Interactive SVG Canvas & Typography */
+#map {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+}
+
+#map.panning {
+  cursor: grabbing;
+}
+
+#map text {
+  fill: var(--body);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+
+#map .tier-label {
+  fill: var(--dim);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+#map .pillar-tag {
+  fill: rgba(255, 255, 255, 0.85);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+#map .pillar-title {
+  fill: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+#map .sub-label {
+  fill: var(--body);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.canvas-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(17, 24, 39, 0.82);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+/* SVG Paths, Spoke Curves & Node Pills */
+.hierarchy-arrow,
+.spoke,
+.bridge-path {
+  fill: none;
+}
+
+.hierarchy-arrow {
+  stroke: #475569;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.65;
+}
+
+.spoke {
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+
+.topic-pill {
+  fill: #0F172A;
+  stroke-width: 1.4;
+  transition: all 0.15s ease;
+}
+
+.topic-group {
+  cursor: pointer;
+}
+
+.topic-group:hover .topic-pill,
+.topic-group.selected .topic-pill {
+  fill: #1E293B;
+  stroke-width: 2.2;
+}
+
+.topic-group.dimmed {
+  opacity: 0.28;
+}
+
+.topic-text {
+  dominant-baseline: central;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.parent-group {
+  cursor: pointer;
+}
+
+.parent-ring {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.parent-group:hover .parent-ring,
+.parent-group.focused .parent-ring {
+  opacity: 0.85;
+}
+
+.parent-kicker {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: rgba(255, 255, 255, 0.88);
+}
+
+.bridge-pill rect {
+  fill: #0F172A;
+  stroke-width: 1.4;
+}
+
+.bridge-pill text {
+  dominant-baseline: central;
+  font-size: 10px;
+  font-weight: 600;
 }

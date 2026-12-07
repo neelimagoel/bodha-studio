@@ -1,7 +1,13 @@
 [
-  { "from": "1.3", "to": "3.5", "label": "10-Frame → 100-Grid", "color": "#14B8A6" },
-  { "from": "1.3", "to": "4.1", "label": "Pairs of 10 → Equations", "color": "#F43F5E" },
-  { "from": "2.2", "to": "5.5", "label": "2D Area → Quadratic Area", "color": "#3B82F6" },
-  { "from": "3.4", "to": "6.6", "label": "Ratios → Trig Shadows", "color": "#F59E0B" },
-  { "from": "5.4", "to": "6.6", "label": "Slope → Tangent Ratio", "color": "#10B981" }
+  { "from": "1.3", "to": "3.5", "type": "synthesis", "label": "10-Frame → 100-Grid", "color": "#14B8A6" },
+  { "from": "1.3", "to": "4.1", "type": "synthesis", "label": "Pairs of 10 → Equations", "color": "#F43F5E" },
+  { "from": "2.2", "to": "5.5", "type": "synthesis", "label": "2D Area → Quadratic Area", "color": "#3B82F6" },
+  { "from": "3.4", "to": "6.6", "type": "synthesis", "label": "Ratios → Trig Shadows", "color": "#F59E0B" },
+  { "from": "5.4", "to": "6.6", "type": "synthesis", "label": "Slope → Tangent Ratio", "color": "#10B981" },
+
+  { "from": "2.2", "to": "5.5", "type": "scratchpad", "label": "Split 13 × 12 into 4 boxes first", "color": "#38BDF8" },
+  { "from": "2.2", "to": "5.6", "type": "scratchpad", "label": "Slice area into thin rectangle strips", "color": "#38BDF8" },
+  { "from": "1.3", "to": "4.3", "type": "scratchpad", "label": "Practice simple balance parity with 10", "color": "#38BDF8" },
+  { "from": "3.1", "to": "3.4", "type": "scratchpad", "label": "Compare unit slice sizes before scaling", "color": "#38BDF8" },
+  { "from": "6.5", "to": "6.6", "type": "scratchpad", "label": "Build the right triangle shadow frame first", "color": "#38BDF8" }
 ]
