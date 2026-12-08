@@ -13,7 +13,7 @@ export async function openFulcrumStudio(modalBox, backdrop, rungPath = "./data/4
 
   let data;
   try {
-    const res = await fetch(rungPath);
+    const res = await fetch(rungPath, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     data = await res.json();
   } catch (err) {
@@ -366,13 +366,13 @@ export async function openFulcrumStudio(modalBox, backdrop, rungPath = "./data/4
     renderScale();
   }
 
-  const symbolOf = (item, wrap) => (item.label ? (wrap ? `(${item.label})` : item.label) : "?");
+  const symbolOf = (item, wrap) => (item.label ? (wrap ? `(${item.label})` : item.label) : "x");
   const fmtSide = (arr) => (arr.length ? arr.map(x => (x.mystery ? symbolOf(x, arr.length > 1) : x.v)).join(" + ") : "0");
 
   function solvedEquationText(q, leftSum, rightSum) {
     if (q.winType === "pair_split") {
       const crates = leftWeights.filter(x => x.mystery);
-      return `${crates.length}? = ${leftSum}   →   ? = ${crates.at(0).v}`;
+      return `${crates.length}x = ${leftSum}   →   x = ${crates.at(0).v}`;
     }
     const sign = leftSum < rightSum ? "<" : (leftSum > rightSum ? ">" : "=");
     return `${fmtSide(leftWeights)}  ${sign}  ${fmtSide(rightWeights)}`;
@@ -425,7 +425,7 @@ export async function openFulcrumStudio(modalBox, backdrop, rungPath = "./data/4
         const showQ = isMystery && !crateCracked;
         const fs = showQ ? M.crateFont : M.blockFont;
         const t = make("text", { x: bx + M.bw / 2, y: by + h / 2 + fs * 0.35, "text-anchor": "middle", fill: "#0B1120", "font-size": fs, "font-weight": 800, "font-family": FONT, "pointer-events": "none" }, g);
-        t.textContent = showQ ? "?" : String(item.v);
+        t.textContent = showQ ? "x" : String(item.v);
       }
 
       if (!item.locked) {

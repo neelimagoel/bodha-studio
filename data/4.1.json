@@ -4,75 +4,74 @@
   "quests": [
     {
       "id": "q1",
-      "badge": "Quest 1 of 4 • The Meaning of =",
-      "goal": "Make both pans weigh the exact same to level the beam.",
+      "badge": "Quest 1 of 4 • Level the Beam",
+      "goal": "Balance the Right pan against the Left.",
       "left": [
-        { "v": 7, "locked": true },
+        { "v": 4, "locked": true },
         { "v": 3, "locked": true }
       ],
       "right": [
-        { "v": 6, "locked": true }
+        { "v": 5, "locked": true }
       ],
-      "tray":[ 1, 2, 3, 4 ],
+      "tray": [ 1, 2, 3, 4 ],
       "winType": "balance",
-      "insight": "The '=' sign isn't a 'put answer here' box—it means both sides hold equal weight!"
+      "insight": "The '=' sign isn't a 'put the answer here' arrow—it means both pans weigh the exact same (4 + 3 = 5 + 2)."
     },
     {
       "id": "q2",
-      "badge": "Quest 2 of 4 • The Mirror Move",
-      "goal": "Both sides were 8, then +3 dropped on the Left. Level the beam without touching the Left pan!",
+      "badge": "Quest 2 of 4 • Mirror Move",
+      "goal": "Restore balance after +3 lands on the Left.",
       "left": [
-        { "v": 8, "locked": true },
+        { "v": 5, "locked": true },
         { "v": 3, "locked": true }
       ],
       "right": [
-        { "v": 8, "locked": true }
+        { "v": 5, "locked": true }
       ],
-      "tray":[ 1, 2, 3, 5 ],
+      "tray": [ 1, 2, 3, 5 ],
       "winType": "balance",
-      "insight": "Whatever lands on one side must mirror on the other side to keep '=' true."
+      "insight": "Whatever you add to one side, mirror on the other to keep the beam level."
     },
     {
       "id": "q3",
-      "badge": "Quest 3 of 4 • Crack the Mystery Crate (?)",
-      "goal": "Keep the beam level AND get the golden '?' crate all by itself on the Left pan!",
+      "badge": "Quest 3 of 4 • Crack the Mystery Crate",
+      "goal": "Isolate 'x' alone on the Left while staying level.",
       "left": [
-        { "v": 7, "mystery": true, "locked": true },
+        { "v": 4, "mystery": true, "locked": true },
         { "v": 2, "locked": false }
       ],
       "right": [
-        { "v": 7, "locked": false },
+        { "v": 4, "locked": false },
         { "v": 2, "locked": false }
       ],
-      "tray":[ 1, 2 ],
+      "tray": [ 1, 2, 3 ],
       "winType": "isolate_one",
-      "insight": "By removing 2 from BOTH sides, you isolated the unknown: ? = 7!"
+      "insight": "Lifting +2 off both pans leaves 'x' standing alone against 4—so x = 4!"
     },
     {
       "id": "q4",
-      "badge": "Quest 4 of 4 • Twin Mystery Crates (2x)",
-      "goal": "Two identical '?' crates balance 10. Split the Right pan in half (leave 5) to unlock what one '?' weighs!",
+      "badge": "Quest 4 of 4 • One-to-One Split",
+      "goal": "Pair two equal weights on the Right against the two 'x' crates.",
       "left": [
-        { "v": 5, "mystery": true, "locked": true },
-        { "v": 5, "mystery": true, "locked": true }
+        { "v": 3, "mystery": true, "locked": true },
+        { "v": 3, "mystery": true, "locked": true }
       ],
       "right": [
-        { "v": 5, "locked": false },
-        { "v": 5, "locked": false }
+        { "v": 3, "locked": false }
       ],
-      "tray":[ 1, 5 ],
-      "winType": "halve_twin",
-      "insight": "If two identical crates equal 10, one crate equals 5 (2x = 10 → x = 5)!"
+      "tray": [ 1, 2, 3, 5 ],
+      "winType": "pair_split",
+      "insight": "Two equal 3s balance two 'x' crates—matching 1-to-1 so each x = 3!"
     }
   ],
   "microVocab": [
-    { "term": "Fulcrum", "gloss": "Center balance pivot", "target": "pivot" },
-    { "term": "Equation", "gloss": "Equal weight on both sides", "target": "beam" },
-    { "term": "Variable (?)", "gloss": "Locked mystery weight", "target": "crate" }
+    { "term": "Fulcrum", "gloss": "The center balance pivot (=)", "target": "pivot" },
+    { "term": "Equivalence", "gloss": "Exact same weight on both pans", "target": "beam" },
+    { "term": "Variable (x)", "gloss": "Hidden weight inside a crate", "target": "crate" }
   ],
   "rebelReward": {
     "badge": "⚡ The \"Lazy\" Rebel • 1557",
-    "headline": "You mastered all 4 Fulcrum Quests & reinvented '='!",
-    "story": "Tired of writing 'is equal to' hundreds of times, Welsh mathematician Robert Recorde drew two parallel lines because no two things can be more equal than a level balance beam."
+    "headline": "You discovered '=' like Robert Recorde!",
+    "story": "In 1557, Welsh mathematician Robert Recorde got tired of writing 'is equal to' hundreds of times in his algebra book—so he drew two twin parallel lines (=), saying 'no two things can be more equal.'"
   }
 }

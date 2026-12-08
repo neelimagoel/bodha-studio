@@ -5,7 +5,7 @@
     {
       "id": "q1",
       "badge": "Quest 1 of 4 • Sealed Expression Crate",
-      "goal": "The purple crate (x + 2) weighs 7 total. Balance it on the Right pan using known weights!",
+      "goal": "Balance the purple (x + 2) bundle (worth 7) on the Right.",
       "left": [
         { "v": 7, "mystery": true, "label": "x + 2", "locked": true }
       ],
@@ -19,7 +19,7 @@
     {
       "id": "q2",
       "badge": "Quest 2 of 4 • Swap the Bundle",
-      "goal": "On the Left sits (x + 2) plus +3. Balance the total weight on the Right pan.",
+      "goal": "Level the scale against (x + 2) + 3.",
       "left": [
         { "v": 7, "mystery": true, "label": "x + 2", "locked": true },
         { "v": 3, "locked": true }
@@ -29,12 +29,12 @@
       ],
       "tray": [ 1, 2, 4, 5 ],
       "winType": "balance",
-      "insight": "Replacing (x + 2) with 7 makes (x + 2) + 3 = 7 + 3 = 10!"
+      "insight": "Substituting 7 for (x + 2) gives 7 + 3 = 10!"
     },
     {
       "id": "q3",
       "badge": "Quest 3 of 4 • Isolate the Expression",
-      "goal": "Isolate the purple (x + 1) crate on the Left pan while keeping the beam perfectly level!",
+      "goal": "Leave (x + 1) alone on the Left while staying level.",
       "left": [
         { "v": 6, "mystery": true, "label": "x + 1", "locked": true },
         { "v": 4, "locked": false }
@@ -50,18 +50,17 @@
     {
       "id": "q4",
       "badge": "Quest 4 of 4 • Twin Expression Bundles",
-      "goal": "Two identical (x + 1) crates balance 12. Leave half (6) on the Right pan to crack what one (x + 1) equals!",
+      "goal": "Pair two equal weights on the Right against the two (x + 1) crates.",
       "left": [
         { "v": 6, "mystery": true, "label": "x + 1", "locked": true },
         { "v": 6, "mystery": true, "label": "x + 1", "locked": true }
       ],
       "right": [
-        { "v": 6, "locked": false },
         { "v": 6, "locked": false }
       ],
       "tray": [ 1, 3, 6 ],
-      "winType": "halve_twin",
-      "insight": "If 2(x + 1) = 12, then one bundle (x + 1) = 6 (which means x = 5)!"
+      "winType": "pair_split",
+      "insight": "Two 6s match two (x + 1) crates—so each bundle (x + 1) = 6 (and x = 5)!"
     }
   ],
   "microVocab": [

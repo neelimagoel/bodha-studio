@@ -4,8 +4,8 @@
   "quests": [
     {
       "id": "q1",
-      "badge": "Quest 1 of 4 • Tip the Left Pan Down (>)",
-      "goal": "Right pan holds 6. Drop a weight onto the Left pan (currently 4) so Left is strictly HEAVIER than 6!",
+      "badge": "Quest 1 of 4 • Tip Left Down (>)",
+      "goal": "Add a weight to the Left pan so Left outweighs 6.",
       "left": [
         { "v": 4, "locked": true }
       ],
@@ -15,12 +15,12 @@
       "tray": [ 1, 2, 3, 4 ],
       "winType": "tilt_left",
       "minLeftCount": 2,
-      "insight": "4 + 3 > 6 and 4 + 4 > 6 both work! Unlike '=', inequalities accept a whole range of winning weights."
+      "insight": "4 + 3 > 6 and 4 + 4 > 6 both tip Left—inequalities accept a range of answers!"
     },
     {
       "id": "q2",
-      "badge": "Quest 2 of 4 • Outweigh the Left Pan (<)",
-      "goal": "Left pan holds 7. Add a weight to the Right pan (currently 4) so Right tips strictly HEAVIER than Left!",
+      "badge": "Quest 2 of 4 • Tip Right Down (<)",
+      "goal": "Add a weight to the Right pan so Right outweighs 7.",
       "left": [
         { "v": 7, "locked": true }
       ],
@@ -30,12 +30,12 @@
       "tray": [ 2, 3, 4, 5 ],
       "winType": "tilt_right",
       "minRightCount": 2,
-      "insight": "7 < 4 + 4 and 7 < 4 + 5 both tilt Right—anything above 3 on the Right wins!"
+      "insight": "7 < 4 + 4 and 7 < 4 + 5 both tip Right—anything above 3 wins!"
     },
     {
       "id": "q3",
-      "badge": "Quest 3 of 4 • Mystery Crate Inequality (? + 2 > 7)",
-      "goal": "A '?' crate plus +2 sits on the Left. Add enough extra weight to the Left so it tips heavier than 7!",
+      "badge": "Quest 3 of 4 • Mystery Inequality",
+      "goal": "Add weight to the Left pan so x + 2 outweighs 7.",
       "left": [
         { "v": 4, "mystery": true, "locked": true },
         { "v": 2, "locked": true }
@@ -46,12 +46,12 @@
       "tray": [ 1, 2, 3 ],
       "winType": "tilt_left",
       "minLeftCount": 3,
-      "insight": "Because ? + 2 was 6, adding +2 or +3 tipped the beam past 7!"
+      "insight": "Because x + 2 weighed 6, adding +2 or +3 tipped the beam past 7!"
     },
     {
       "id": "q4",
-      "badge": "Quest 4 of 4 • Outweigh the Mystery Stack",
-      "goal": "Left holds a '?' crate plus +3. Add weights to the Right pan (currently 5) so Right tips strictly HEAVIER than Left!",
+      "badge": "Quest 4 of 4 • Outweigh the Stack",
+      "goal": "Add weight to the Right pan so it outweighs x + 3.",
       "left": [
         { "v": 4, "mystery": true, "locked": true },
         { "v": 3, "locked": true }
