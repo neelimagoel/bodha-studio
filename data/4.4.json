@@ -1,0 +1,77 @@
+{
+  "rungId": "4.4",
+  "title": "4.4 Substitution & Equivalence",
+  "quests": [
+    {
+      "id": "q1",
+      "badge": "Quest 1 of 4 • Sealed Expression Crate",
+      "goal": "The purple crate (x + 2) weighs 7 total. Balance it on the Right pan using known weights!",
+      "left": [
+        { "v": 7, "mystery": true, "label": "x + 2", "locked": true }
+      ],
+      "right": [
+        { "v": 4, "locked": true }
+      ],
+      "tray": [ 1, 2, 3, 5 ],
+      "winType": "balance",
+      "insight": "When x = 5, the whole bundle (x + 2) acts like a single 7-weight!"
+    },
+    {
+      "id": "q2",
+      "badge": "Quest 2 of 4 • Swap the Bundle",
+      "goal": "On the Left sits (x + 2) plus +3. Balance the total weight on the Right pan.",
+      "left": [
+        { "v": 7, "mystery": true, "label": "x + 2", "locked": true },
+        { "v": 3, "locked": true }
+      ],
+      "right": [
+        { "v": 6, "locked": true }
+      ],
+      "tray": [ 1, 2, 4, 5 ],
+      "winType": "balance",
+      "insight": "Replacing (x + 2) with 7 makes (x + 2) + 3 = 7 + 3 = 10!"
+    },
+    {
+      "id": "q3",
+      "badge": "Quest 3 of 4 • Isolate the Expression",
+      "goal": "Isolate the purple (x + 1) crate on the Left pan while keeping the beam perfectly level!",
+      "left": [
+        { "v": 6, "mystery": true, "label": "x + 1", "locked": true },
+        { "v": 4, "locked": false }
+      ],
+      "right": [
+        { "v": 6, "locked": false },
+        { "v": 4, "locked": false }
+      ],
+      "tray": [ 1, 2, 4 ],
+      "winType": "isolate_one",
+      "insight": "You can isolate an entire expression just like a single variable: (x + 1) = 6!"
+    },
+    {
+      "id": "q4",
+      "badge": "Quest 4 of 4 • Twin Expression Bundles",
+      "goal": "Two identical (x + 1) crates balance 12. Leave half (6) on the Right pan to crack what one (x + 1) equals!",
+      "left": [
+        { "v": 6, "mystery": true, "label": "x + 1", "locked": true },
+        { "v": 6, "mystery": true, "label": "x + 1", "locked": true }
+      ],
+      "right": [
+        { "v": 6, "locked": false },
+        { "v": 6, "locked": false }
+      ],
+      "tray": [ 1, 3, 6 ],
+      "winType": "halve_twin",
+      "insight": "If 2(x + 1) = 12, then one bundle (x + 1) = 6 (which means x = 5)!"
+    }
+  ],
+  "microVocab": [
+    { "term": "Substitute", "gloss": "Swap equal expressions cleanly", "target": "crate" },
+    { "term": "Expression", "gloss": "Grouped math phrase like x+2", "target": "beam" },
+    { "term": "Equivalent", "gloss": "Different look, identical weight", "target": "pivot" }
+  ],
+  "rebelReward": {
+    "badge": "⚡ The \"Lazy\" Rebel • 1591",
+    "headline": "You swapped expressions like François Viète!",
+    "story": "Before 1591, algebra problems were written as exhausting paragraphs of Latin prose. French mathematician François Viète rebelled by using letters as swappable puzzle blocks—turning pages of text into a single glanceable line."
+  }
+}

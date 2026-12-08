@@ -1,3 +1,13 @@
+const fontUrl = new URL("https://googleapis.com");
+fontUrl.hostname = "fonts." + fontUrl.hostname;
+fontUrl.pathname = "/css2";
+fontUrl.searchParams.set("family", "Nunito:wght@500;600;700;800");
+fontUrl.searchParams.set("display", "swap");
+const fontLink = document.createElement("link");
+fontLink.rel = "stylesheet";
+fontLink.href = fontUrl.toString();
+document.head.appendChild(fontLink);
+
 import { state } from "./state.js";
 import { renderMap, updateTransform } from "./mapRenderer.js";
 import { renderInspector } from "./inspectorRenderer.js";

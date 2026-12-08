@@ -23,8 +23,10 @@
   --shadow-card: 0 8px 24px -6px rgba(2, 6, 23, 0.55);
   --shadow-modal: 0 28px 70px -12px rgba(2, 6, 23, 0.9);
 
-  --serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  /* Duolingo-Inspired Unified Rounded Typography */
+  --serif: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {

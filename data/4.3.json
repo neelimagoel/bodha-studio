@@ -1,0 +1,85 @@
+{
+  "rungId": "4.3",
+  "title": "4.3 Mystery Weights (x)",
+  "quests": [
+    {
+      "id": "q1",
+      "badge": "Quest 1 of 4 • Triple Mystery Crates (3x)",
+      "goal": "Three identical '?' crates balance 9. Leave just 3 on the Right pan to reveal what one '?' weighs!",
+      "left": [
+        { "v": 3, "mystery": true, "locked": true },
+        { "v": 3, "mystery": true, "locked": true },
+        { "v": 3, "mystery": true, "locked": true }
+      ],
+      "right": [
+        { "v": 3, "locked": false },
+        { "v": 3, "locked": false },
+        { "v": 3, "locked": false }
+      ],
+      "tray": [ 1, 3 ],
+      "winType": "halve_twin",
+      "insight": "Three equal crates balancing 9 means each crate weighs 3 (3x = 9 → x = 3)!"
+    },
+    {
+      "id": "q2",
+      "badge": "Quest 2 of 4 • Unwrap 2x + 3 = 13",
+      "goal": "Remove the loose +3 from both pans so the two '?' crates balance cleanly on their own.",
+      "left": [
+        { "v": 5, "mystery": true, "locked": true },
+        { "v": 5, "mystery": true, "locked": true },
+        { "v": 3, "locked": false }
+      ],
+      "right": [
+        { "v": 5, "locked": false },
+        { "v": 5, "locked": false },
+        { "v": 3, "locked": false }
+      ],
+      "tray": [ 1, 2, 3 ],
+      "winType": "isolate_multi",
+      "insight": "2x + 3 = 13 becomes 2x = 10 once you lift 3 off both pans!"
+    },
+    {
+      "id": "q3",
+      "badge": "Quest 3 of 4 • Crack x = 5",
+      "goal": "Now 2x = 10! Leave 5 on the Right pan to unlock the value of a single '?'.",
+      "left": [
+        { "v": 5, "mystery": true, "locked": true },
+        { "v": 5, "mystery": true, "locked": true }
+      ],
+      "right": [
+        { "v": 5, "locked": false },
+        { "v": 5, "locked": false }
+      ],
+      "tray": [ 1, 2, 5 ],
+      "winType": "halve_twin",
+      "insight": "Half of 10 is 5—so the mystery weight x = 5!"
+    },
+    {
+      "id": "q4",
+      "badge": "Quest 4 of 4 • Mystery Crates on Both Pans",
+      "goal": "Both pans hold a '?' crate! Remove the matching '?' from the Right pan and the extra +2 from the Left to isolate one '?'.",
+      "left": [
+        { "v": 6, "mystery": true, "locked": true },
+        { "v": 2, "locked": false }
+      ],
+      "right": [
+        { "v": 6, "mystery": true, "locked": false },
+        { "v": 6, "locked": false },
+        { "v": 2, "locked": false }
+      ],
+      "tray": [ 1, 2, 4 ],
+      "winType": "isolate_one",
+      "insight": "Removing matching '?' crates and +2 from both pans simplifies the whole equation down to ? = 6!"
+    }
+  ],
+  "microVocab": [
+    { "term": "Shay (x)", "gloss": "The 'mystery thing' weight", "target": "crate" },
+    { "term": "Coefficient", "gloss": "How many identical crates", "target": "beam" },
+    { "term": "Constant", "gloss": "Known fixed number block", "target": "pivot" }
+  ],
+  "rebelReward": {
+    "badge": "⚡ The \"Lazy\" Rebel • 12th Century",
+    "headline": "You solved for 'x' like medieval translators!",
+    "story": "Arab algebraists called an unknown weight 'shay' (meaning 'the mystery thing'). When Spanish scholars translated those books, they had no letter for 'sh'—so they lazily borrowed the Greek letter Chi (X) as a shorthand!"
+  }
+}

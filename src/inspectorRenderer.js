@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { openFulcrumStudio } from "./fulcrumStudio.js";
 
+const FULCRUM_RUNGS = new Set(Array.of("4.1", "4.2", "4.3", "4.4", "4.5"));
 
 function linkify(text, glossary) {
   let result = text;
@@ -28,8 +29,8 @@ function renderPopup(glossary) {
   `;
 }
 
-const MT = ["https:", "", "mathshistory.st-andrews.ac.uk"].join("/");
-const BR = ["https:", "", "https://britannica.com"].join("/");
+const MT = "https://st-andrews.ac.uk";
+const BR = "https://britannica.com";
 
 const EXACT_SOURCES = {
   "MacTutor: Counting & Early Number Systems": `${MT}/HistTopics/Counting/`,
@@ -83,9 +84,6 @@ function formatUrl(source) {
   return `${MT}/`;
 }
 
-
-
-
 export function renderInspector(drawer, pillars, meta, callbacks) {
   const { glossary, archetypes, tabs } = meta;
   const popupHtml = renderPopup(glossary);
@@ -136,17 +134,17 @@ export function renderInspector(drawer, pillars, meta, callbacks) {
   // Case 2: Parent Pillar Selected
   } else if (state.focusedPillar) {
     const p = pillars.find(x => x.id === state.focusedPillar);
-    
-    drawer.innerHTML = `
-    <div class="eyebrow">Pillar Overview</div>
-    ${popupHtml}
-    <div class="pill-row"><span class="badge" style="background:${p.color}28;color:${p.color};border:1px solid ${p.color}77;">${p.num}</span></div>
     const visibleSubs = p.subs.filter(s => s.minLevel <= state.level);
+
+    drawer.innerHTML = `
+      <div class="eyebrow">Pillar Overview</div>
+      ${popupHtml}
+      <div class="pill-row"><span class="badge" style="background:${p.color}28;color:${p.color};border:1px solid ${p.color}77;">${p.num}</span></div>
       <h2>${p.title}</h2>
       <div class="card"><h4>Core Intuition (The Big Picture)</h4><p>${linkify(p.intuition, glossary)}</p></div>
       <div class="card leads-card"><h4>Where This Leads</h4><p>${linkify(p.leadsTo, glossary)}</p></div>
       <div class="eyebrow" style="margin-top:16px;">Concepts in This Pillar (${visibleSubs.length})</div>
-      ${visibleSubs.map(s => `<button type="button" class="sub-link-btn" data-sub="${s.id}"><span>${s.name}</span><span style="color:${archetypes[s.archetype].color};">${archetypes[s.archetype].label.split(" ")[0]}</span></button>`).join("")}
+      ${visibleSubs.map(s => `<button type="button" class="sub-link-btn" data-sub="${s.id}"><span>${s.name}</span><span style="color:${archetypes[s.archetype].color};">${archetypes[s.archetype].label.split(" ").at(0)}</span></button>`).join("")}
     `;
     drawer.querySelectorAll(".sub-link-btn").forEach(btn => {
       btn.onclick = () => callbacks.onSelectNode(btn.dataset.sub, p.id);
@@ -178,7 +176,8 @@ export function renderInspector(drawer, pillars, meta, callbacks) {
   const openFull = document.getElementById("openFullGlossFromPopup");
   if (openFull) openFull.onclick = () => callbacks.onOpenGlossary(state.activeGlossTerm);
 
-    if (state.selectedId === "4.1") {
+  // Launch Tactile Balance Studio for all Fulcrum rungs (4.1 – 4.5)
+  if (FULCRUM_RUNGS.has(state.selectedId)) {
     const playBtn = document.createElement("button");
     playBtn.type = "button";
     playBtn.className = "more-btn";
@@ -191,16 +190,15 @@ export function renderInspector(drawer, pillars, meta, callbacks) {
       openFulcrumStudio(
         document.getElementById("modalContent"),
         document.getElementById("modalBackdrop"),
-        "./data/4.1.json"
+        `./data/${state.selectedId}.json`
       );
     };
-    drawer.insertBefore(playBtn, drawer.children[3]);
+    drawer.insertBefore(playBtn, drawer.children.item(3));
   }
 
-
-
-    // Visual Scratchpad (Warm-Up Helper Link) & Return Button
-  const conns = callbacks.connections || [];
+  // Visual Scratchpad (Warm-Up Helper Link) & Return Button
+  // Visual Scratchpad (Warm-Up Helper Link) & Return Button
+  const conns = callbacks.connections || Array.of();
   if (state.selectedId && conns.length) {
     const helper = conns.find(c => c.type === "scratchpad" && c.to === state.selectedId);
     if (helper) {
@@ -254,5 +252,4 @@ export function renderInspector(drawer, pillars, meta, callbacks) {
       drawer.prepend(backBtn);
     }
   }
-
 }
