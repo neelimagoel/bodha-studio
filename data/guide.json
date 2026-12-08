@@ -1,0 +1,65 @@
+{
+  "title": "Bodha Studio Guide",
+  "startNode": "welcome",
+  "nodes": {
+    "welcome": {
+      "message": "Welcome to Bodha Studio! There's a lot to explore here—what brings you in today?",
+      "options": [
+        { "label": "⚖️ Play a math puzzle right now", "next": "play_now" },
+        { "label": "🎓 I'm a student exploring topics", "next": "student_horizon" },
+        { "label": "👩‍🏫 I'm a teacher or parent", "next": "educator" },
+        { "label": "🎨 I'm reviewing UX & pedagogy", "next": "reviewer" }
+      ]
+    },
+    "play_now": {
+      "message": "Let's jump straight onto the brass balance scale—no instructions, just touch and feel how algebra balances.",
+      "options": [
+        { "label": "▶ Launch Balance Scale (4.1)", "action": { "type": "launch_studio", "rungId": "4.1", "pillarId": "p4" }, "next": "after_launch" },
+        { "label": "🧩 See all 6 physics engines", "action": { "type": "open_modal", "target": "engines" }, "next": "welcome" },
+        { "label": "← Back", "next": "welcome" }
+      ]
+    },
+    "after_launch": {
+      "message": "The Tactile Balance Studio is open! Close it anytime with ✕ to return to the map, or pick another path below.",
+      "options": [
+        { "label": "🗺️ Explore more concepts", "next": "student_horizon" },
+        { "label": "🏠 Start over", "next": "welcome" }
+      ]
+    },
+    "student_horizon": {
+      "message": "Pick any horizon—no grade labels or shame, just how deep you want to zoom in:",
+      "options": [
+        { "label": "🌱 Foundations (Core intuition)", "action": { "type": "set_level", "level": 1 }, "next": "student_pick" },
+        { "label": "📘 Class 10 / Algebra & Geometry", "action": { "type": "set_level", "level": 2 }, "next": "student_pick" },
+        { "label": "🎯 SAT / ACT Readiness", "action": { "type": "set_level", "level": 3 }, "next": "student_pick" },
+        { "label": "🚀 Class 12 & JEE Synthesis", "action": { "type": "set_level", "level": 5 }, "next": "student_pick" }
+      ]
+    },
+    "student_pick": {
+      "message": "The map is updated! Click any glowing node on the map, or jump straight to a favorite:",
+      "options": [
+        { "label": "⚖️ Mystery Weights (x)", "action": { "type": "select_node", "subId": "4.3", "pillarId": "p4" }, "next": "welcome" },
+        { "label": "0️⃣ Invention of Zero (Shunya)", "action": { "type": "select_node", "subId": "1.2", "pillarId": "p1" }, "next": "welcome" },
+        { "label": "← Back to horizons", "next": "student_horizon" }
+      ]
+    },
+    "educator": {
+      "message": "Bodha replaces rote memorization with tactile physics first, plain-English micro-vocab, and human rebellion stories.",
+      "options": [
+        { "label": "💡 Read 'Why Bodha' Philosophy", "action": { "type": "open_modal", "target": "why" }, "next": "educator" },
+        { "label": "⚖️ Try a playable lesson (4.2)", "action": { "type": "launch_studio", "rungId": "4.2", "pillarId": "p4" }, "next": "after_launch" },
+        { "label": "📖 Browse Plain-English Glossary", "action": { "type": "open_modal", "target": "glossary" }, "next": "educator" },
+        { "label": "← Back", "next": "welcome" }
+      ]
+    },
+    "reviewer": {
+      "message": "Welcome! You can inspect the 5-Tenet UX Logic Map, our 6 reusable physics primitives, or a live interactive studio.",
+      "options": [
+        { "label": "🎨 Switch to 5-Tenet UX Map", "action": { "type": "set_mode", "mode": "ux" }, "next": "reviewer" },
+        { "label": "🧩 Inspect the 6 Physics Engines", "action": { "type": "open_modal", "target": "engines" }, "next": "reviewer" },
+        { "label": "⚖️ Test Live Fulcrum Engine", "action": { "type": "launch_studio", "rungId": "4.1", "pillarId": "p4" }, "next": "after_launch" },
+        { "label": "🗺️ Back to Math Curriculum Map", "action": { "type": "set_mode", "mode": "curriculum" }, "next": "welcome" }
+      ]
+    }
+  }
+}

@@ -12,16 +12,21 @@ import { state } from "./state.js";
 import { renderMap, updateTransform } from "./mapRenderer.js";
 import { renderInspector } from "./inspectorRenderer.js";
 import { renderUxMap, renderUxInspector } from "./uxMapRenderer.js";
+import { initGuideBot } from "./guideBot.js";
+import { openFulcrumStudio } from "./fulcrumStudio.js";
+
 
 async function init() {
-  const [meta, leftPillars, rightPillars, connections, enginesData, uxData] = await Promise.all([
+   const [meta, leftPillars, rightPillars, connections, enginesData, uxData, guideData] = await Promise.all([
     fetch("./data/glossary.json").then(r => r.json()),
     fetch("./data/pillars-left.json").then(r => r.json()),
     fetch("./data/pillars-right.json").then(r => r.json()),
     fetch("./data/connections.json").then(r => r.json()),
     fetch("./data/engines.json").then(r => r.json()).catch(() => null),
-    fetch("./data/ux-tenets.json").then(r => r.json()).catch(() => null)
+    fetch("./data/ux-tenets.json").then(r => r.json()).catch(() => null),
+    fetch("./data/guide.json").then(r => r.json()).catch(() => null)
   ]);
+
 
   const pillars = [...leftPillars, ...rightPillars];
   const svg = document.getElementById("map");
@@ -201,6 +206,26 @@ async function init() {
     state.scale = Math.min(2.2, Math.max(0.65, state.scale * (e.deltaY < 0 ? 1.08 : 0.92)));
     updateTransform(vp);
   }, { passive: false });
+
+    initGuideBot(guideData, {
+    setViewMode,
+    setLevel(lvl) {
+      const btn = document.querySelector(`.tab-btn[data-level="${lvl}"]`);
+      if (btn) btn.click();
+    },
+    selectNode(subId, pillarId) {
+      callbacks.onSelectNode(subId, pillarId);
+    },
+    launchFulcrum(rungId) {
+      openFulcrumStudio(modalBox, backdrop, `./data/${rungId}.json`);
+    },
+    openModal(target) {
+      if (target === "engines") renderEnginesModal();
+      else if (target === "why") renderWhyModal();
+      else callbacks.onOpenGlossary();
+    }
+  });
+
 
   refresh();
 }
