@@ -1,4 +1,6 @@
 import { state } from "./state.js";
+import { openFulcrumStudio } from "./fulcrumStudio.js";
+
 
 function linkify(text, glossary) {
   let result = text;
@@ -175,6 +177,28 @@ export function renderInspector(drawer, pillars, meta, callbacks) {
   if (closeBtn) closeBtn.onclick = () => { state.activeGlossTerm = null; renderInspector(drawer, pillars, meta, callbacks); };
   const openFull = document.getElementById("openFullGlossFromPopup");
   if (openFull) openFull.onclick = () => callbacks.onOpenGlossary(state.activeGlossTerm);
+
+    if (state.selectedId === "4.1") {
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "more-btn";
+    playBtn.style.width = "100%";
+    playBtn.style.marginTop = "10px";
+    playBtn.style.borderColor = "#10B981";
+    playBtn.style.color = "#10B981";
+    playBtn.textContent = "▶ Launch Tactile Balance Studio";
+    playBtn.onclick = () => {
+      openFulcrumStudio(
+        document.getElementById("modalContent"),
+        document.getElementById("modalBackdrop"),
+        "./data/4.1.json"
+      );
+    };
+    drawer.insertBefore(playBtn, drawer.children[3]);
+  }
+
+
+
     // Visual Scratchpad (Warm-Up Helper Link) & Return Button
   const conns = callbacks.connections || [];
   if (state.selectedId && conns.length) {

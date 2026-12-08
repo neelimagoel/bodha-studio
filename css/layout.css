@@ -322,3 +322,39 @@ select:hover {
   font-size: 10px;
   font-weight: 600;
 }
+@media (max-width: 768px) {
+  /* 1. Allow the topbar to wrap cleanly on narrow screens */
+  .topbar {
+    height: auto;
+    min-height: 52px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  /* 2. Stack the map (top) and inspector (bottom) vertically */
+  .workspace {
+    display: flex !important;
+    flex-direction: column;
+    height: calc(100dvh - 52px);
+    overflow: hidden;
+  }
+
+  /* 3. Give the map canvas the top 55% of the screen */
+  .workspace > *:first-child {
+    flex: 1 1 55%;
+    min-height: 260px;
+    width: 100%;
+    position: relative;
+  }
+
+  /* 4. Turn the right-hand inspector into a scrollable bottom drawer */
+  .workspace > *:last-child {
+    flex: 0 0 45%;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-left: none;
+    border-top: 1px solid #334155;
+    overflow-y: auto;
+  }
+}
